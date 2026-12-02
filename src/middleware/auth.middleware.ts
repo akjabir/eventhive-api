@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import config from "../config/env";
-import sendResponse from "../utils/sendResponse"; // adjust path if needed
+import sendResponse from "../utils/sendResponse";
 
 export interface IAuthUser {
     id: number;
