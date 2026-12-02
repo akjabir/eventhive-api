@@ -4,7 +4,6 @@ import config from './env';
 export const pool = new Pool({
   connectionString: config.connection_string,
 });
-// console.log(pool);
  
 export const initDB = async () => {
   try {
