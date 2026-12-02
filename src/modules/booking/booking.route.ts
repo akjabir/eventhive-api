@@ -1,13 +1,13 @@
-// import { Router } from "express";
-// import { authenticate, authorizeRoles } from "../../middleware/auth.middleware";
-// import { bookingController } from "./booking.controller";
+import { Router } from "express";
+import { authenticate, authorizeRoles } from "../../middleware/auth.middleware";
+import { bookingController } from "./booking.controller";
 
-// const router = Router();
+const router = Router();
 
-// router.post("/", authenticate,authorizeRoles("attendee", "organizer"), bookingController.createBooking);
+router.post("/", authenticate,authorizeRoles("attendee", "organizer"), bookingController.createBooking);
 
-// router.get("/", authenticate, bookingController.getMyBookings);
+router.get("/", authenticate, bookingController.getMyBookings);
 
-// router.patch("/:id/cancel", authenticate, bookingController.cancelBooking);
+router.patch("/:id/cancel", authenticate, bookingController.cancelBooking);
 
-// export const bookingRoute = router;
+export const bookingRoute = router;
