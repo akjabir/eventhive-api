@@ -1,4 +1,4 @@
-import { pool } from "../../config/db"; // adjust path if needed
+import { pool } from "../../config/db";
 import type {
     ICreateEventPayload,
     IEvent,
