@@ -2,22 +2,11 @@ import bcrypt from "bcrypt";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import { pool } from "../../config/db";
 import config from "../../config/env";
-import type { ILoginPayload,IUser } from "./auth.interface";
+import type { ILoginPayload, IUser } from "./auth.interface";
 
 const SALT_ROUNDS = 8;
 const MIN_PASSWORD_LENGTH = 8;
 const ALLOWED_ROLES = ["attendee", "organizer"] as const;
-
-const parsePositiveIntId = (rawId: string | undefined, label = "event ID"): number => {
-    if (!rawId || !/^\d+$/.test(rawId.trim())) {
-        throw new Error(`Invalid ${label}`);
-    }
-    const parsed = Number(rawId.trim());
-    if (!Number.isSafeInteger(parsed) || parsed <= 0) {
-        throw new Error(`Invalid ${label}`);
-    }
-    return parsed;
-};
 
 const createUserIntoDB = async (payload: Partial<IUser> | undefined) => {
     if (!payload || typeof payload !== "object") {
@@ -65,7 +54,7 @@ const createUserIntoDB = async (payload: Partial<IUser> | undefined) => {
     }
 };
 
-const loginUserIntoDB = async (payload: ILoginPayload | undefined) => {
+const loginUserIntoDB = async (payload: Partial<ILoginPayload> | undefined) => {
     if (!payload || typeof payload !== "object") {
         throw new Error("Request body is required");
     }

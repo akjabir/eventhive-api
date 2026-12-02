@@ -46,6 +46,7 @@ export const errorHandler = (
         res.status(err.statusCode).json({
             success: false,
             message: err.message,
+            ...(err.errors ? { errors: err.errors } : {}),
         });
         return;
     }
@@ -79,14 +80,14 @@ export const errorHandler = (
 
     res.status(statusCode).json({
         success: false,
-        message: statusCode >= 500
-            ? "Internal server error"
-            : err instanceof Error
-              ? err.message
-              : "Request failed",
+        message:
+            statusCode >= 500
+                ? "Internal server error"
+                : err instanceof Error
+                  ? err.message
+                  : "Request failed",
     });
 };
-
 
 export const notFoundHandler = (_req: Request, res: Response): void => {
     res.status(404).json({
